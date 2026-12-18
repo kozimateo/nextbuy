@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nextbuy · orders before you run out</title><meta name="theme-color" content="#f7f8f3">
-<link rel="stylesheet" href="/static/nextbuy.css"></head>
+<link rel="stylesheet" href="/static/kit.css"><link rel="stylesheet" href="/static/nextbuy.css"></head>
 <body>
-<header class="top"><b class="wm">next<span>buy</span></b><span class="mut">Learns how fast you use things. Plans the order before you run out.</span><span class="sp"></span>
-  <label class="file">Load order history (CSV)<input type="file" id="f" accept=".csv"></label><button id="demo">Use demo household</button></header>
+<header class="bs-head"><a class="wm" href="/">Nextbuy</a><div class="tools"><span class="what">Orders before you run out</span>
+  <label class="file btn">Load order history (CSV)<input type="file" id="f" accept=".csv"></label><button id="demo" class="primary">Use demo household</button></div></header>
 <main id="out" hidden>
   <section class="hero"><div><span class="k" id="today"></span><h1 id="head"></h1><p class="mut" id="sub"></p></div><div class="next" id="next"></div></section>
   <section><h2>Runway</h2><p class="mut small">Each bar is how long that item lasts from today. The tick marks the last day to order (delivery time included).</p><div id="rw" class="rw"></div></section>
@@ -16,7 +16,7 @@
       <h2 style="margin-top:26px">Spend ahead</h2><svg id="sp" viewBox="0 0 520 170"></svg></section>
   </div>
 </main>
-<section class="land" id="land"><h1>Never run out<br>of the boring stuff.</h1><p>Drop in your order history from Amazon, your supermarket or any shop's CSV. Nextbuy learns each item's rhythm, predicts the day it runs out, groups orders to hit free shipping, and says what an agent could safely reorder for you.</p></section>
+<section class="land" id="land"><p class="eyebrow">Proactive commerce</p><h1>Never run out<br>of the boring stuff.</h1><p>Drop in your order history from Amazon, your supermarket or any shop's CSV. Nextbuy learns each item's rhythm, predicts the day it runs out, groups orders to hit free shipping, and says what an agent could safely reorder for you.</p></section>
 <script>
 const $ = s => document.querySelector(s); let last = null;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -41,7 +41,7 @@ function draw(R) {
     <ul>${b.items.map(i => `<li><span>${esc(i.name)}</span><span class="mut">€${(i.last_price || 0).toFixed(2)}${i.price_now_vs_median > 0.05 ? ` <em class="up">+${Math.round(i.price_now_vs_median * 100)}% vs usual</em>` : ""}${i.best_store && i.best_store !== i.last_store ? ` · cheapest at ${esc(i.best_store)}` : ""}</span></li>`).join("")}</ul></article>`).join("");
   $("#ap").innerHTML = R.autopilot.length ? R.autopilot.map(a => `<div class="a ${a.auto ? "auto" : "hold"}"><b>${a.auto ? "Auto-order" : "Ask me"}</b><span>${esc(a.item)} · €${a.cost.toFixed(2)}</span><small>${esc(a.why.join("; "))}</small></div>`).join("") : `<p class="mut">Nothing due right now.</p>`;
   const S = R.spend, mx = Math.max(1, ...S.map(s => s.total)), bw = 480 / Math.max(1, S.length);
-  $("#sp").innerHTML = S.map((s, k) => { const h = s.total / mx * 120; return `<rect x="${20 + k * bw + 8}" y="${140 - h}" width="${bw - 16}" height="${h}" rx="4" class="sb"/><text x="${20 + k * bw + bw / 2}" y="${132 - h}" text-anchor="middle" class="sv">€${Math.round(s.total)}</text><text x="${20 + k * bw + bw / 2}" y="160" text-anchor="middle" class="sl">${new Date(s.month + "-01").toLocaleDateString([], { month: "short" })}</text>`; }).join("");
+  $("#sp").innerHTML = S.map((s, k) => { const h = s.total / mx * 120; return `<rect x="${20 + k * bw + 8}" y="${140 - h}" width="${bw - 16}" height="${h}" class="sb"/><text x="${20 + k * bw + bw / 2}" y="${132 - h}" text-anchor="middle" class="sv">€${Math.round(s.total)}</text><text x="${20 + k * bw + bw / 2}" y="160" text-anchor="middle" class="sl">${new Date(s.month + "-01").toLocaleDateString([], { month: "short" })}</text>`; }).join("");
 }
 </script>
 </body></html>

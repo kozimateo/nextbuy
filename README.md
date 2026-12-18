@@ -1,5 +1,6 @@
-<h1 align="center">next<b>buy</b></h1>
-<p align="center"><b>Orders before you run out.</b><br>Nextbuy learns how fast your household goes through each product from your order history, predicts the day it runs out, groups the next orders to hit free shipping, and tells you exactly what an AI agent could safely reorder on its own.</p>
+![Nextbuy](docs/cover.jpg)
+
+<p><b>Orders before you run out.</b><br>Nextbuy learns how fast your household goes through each product from your order history, predicts the day it runs out, groups the next orders to hit free shipping, and tells you exactly what an AI agent could safely reorder on its own.</p>
 
 ![Nextbuy: runway per item and the next order](docs/hero.webp)
 
