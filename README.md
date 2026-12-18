@@ -1,4 +1,4 @@
-![Nextbuy](docs/cover.jpg)
+![Nextbuy](docs/cover.svg)
 
 <p><b>Orders before you run out.</b><br>Nextbuy learns how fast your household goes through each product from your order history, predicts the day it runs out, groups the next orders to hit free shipping, and tells you exactly what an AI agent could safely reorder on its own.</p>
 
