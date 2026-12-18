@@ -1,47 +1,165 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nextbuy · orders before you run out</title><meta name="theme-color" content="#f7f8f3">
-<link rel="stylesheet" href="/static/kit.css"><link rel="stylesheet" href="/static/nextbuy.css"></head>
-<body>
-<header class="bs-head"><a class="wm" href="/">Nextbuy</a><div class="tools"><span class="what">Orders before you run out</span>
-  <label class="file btn">Load order history (CSV)<input type="file" id="f" accept=".csv"></label><button id="demo" class="primary">Use demo household</button></div></header>
-<main id="out" hidden>
-  <section class="hero"><div><span class="k" id="today"></span><h1 id="head"></h1><p class="mut" id="sub"></p></div><div class="next" id="next"></div></section>
-  <section><h2>Runway</h2><p class="mut small">Each bar is how long that item lasts from today. The tick marks the last day to order (delivery time included).</p><div id="rw" class="rw"></div></section>
-  <div class="two">
-    <section><h2>Planned orders</h2><div id="bk"></div></section>
-    <section><h2>Autopilot</h2><p class="mut small">What an agent could order on its own under your rules. Everything else waits for you. Nothing is bought by this app.</p>
-      <div class="rules"><label>Min confidence<input id="rc" type="number" step="0.05" value="0.75"></label><label>Max price rise<input id="rp" type="number" step="0.01" value="0.08"></label><label>Max per item €<input id="rm" type="number" value="60"></label><label>Always ask for<input id="rn" value="Health"></label></div>
-      <div id="ap"></div>
-      <h2 style="margin-top:26px">Spend ahead</h2><svg id="sp" viewBox="0 0 520 170"></svg></section>
-  </div>
-</main>
-<section class="land" id="land"><p class="eyebrow">Proactive commerce</p><h1>Never run out<br>of the boring stuff.</h1><p>Drop in your order history from Amazon, your supermarket or any shop's CSV. Nextbuy learns each item's rhythm, predicts the day it runs out, groups orders to hit free shipping, and says what an agent could safely reorder for you.</p></section>
-<script>
-const $ = s => document.querySelector(s); let last = null;
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const rules = () => ({ min_confidence: +$("#rc").value, max_price_rise: +$("#rp").value, max_per_item: +$("#rm").value, never: $("#rn").value.split(",").map(s => s.trim()).filter(Boolean) });
-async function go(body) { last = body; const r = await fetch("/api/analyze", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, rules: rules() }) }); const j = await r.json(); if (!r.ok) { alert(j.detail); return; } draw(j); }
-$("#demo").onclick = () => go({ demo: true }); $("#f").onchange = e => e.target.files[0]?.text().then(t => go({ csv: t }));
-document.querySelectorAll(".rules input").forEach(i => i.onchange = () => last && go(last));
-const d = s => new Date(s + "T00:00:00").toLocaleDateString([], { day: "numeric", month: "short" });
-function draw(R) {
-  $("#land").hidden = true; $("#out").hidden = false; const I = R.items, now = I.filter(i => i.status === "order now" || i.status === "overdue");
-  $("#today").textContent = "Today · " + d(R.today);
-  $("#head").textContent = now.length ? `${now.length} item${now.length > 1 ? "s" : ""} to order now` : "Nothing to order today";
-  $("#sub").textContent = `${I.length} items learned from ${R.orders} orders${R.skipped ? ` · ${R.skipped} bought too rarely to predict` : ""}`;
-  const b0 = R.baskets[0]; $("#next").innerHTML = b0 ? `<span class="k">Next order</span><b>${d(b0.date)}</b><span>${b0.items.length} items · €${b0.total.toFixed(2)}</span><em class="${b0.free_shipping ? "ok" : ""}">${b0.free_shipping ? "free shipping" : "below free shipping"}</em>` : "";
-  const H = 90;
-  $("#rw").innerHTML = I.map(i => { const w = Math.max(0, Math.min(1, i.days_left / H)), ob = Math.max(0, Math.min(1, (i.days_left - (Date.parse(i.runout) - Date.parse(i.order_by)) / 864e5) / H));
-    return `<div class="r ${i.status.replace(" ", "-")}"><div class="n"><b>${esc(i.name)}</b><span>every ${Math.round(i.every_days)} days · ${Math.round(i.confidence * 100)}% sure</span></div>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nextbuy · orders before you run out</title>
+    <meta name="theme-color" content="#f7f8f3" />
+    <link rel="stylesheet" href="/static/kit.css" />
+    <link rel="stylesheet" href="/static/nextbuy.css" />
+  </head>
+  <body>
+    <header class="bs-head">
+      <a class="wm" href="/">Nextbuy</a>
+      <div class="tools">
+        <span class="what">Orders before you run out</span>
+        <label class="file btn"
+          >Load order history (CSV)<input type="file" id="f" accept=".csv" /></label
+        ><button id="demo" class="primary">Use demo household</button>
+      </div>
+    </header>
+    <main id="out" hidden>
+      <section class="hero">
+        <div>
+          <span class="k" id="today"></span>
+          <h1 id="head"></h1>
+          <p class="mut" id="sub"></p>
+        </div>
+        <div class="next" id="next"></div>
+      </section>
+      <section>
+        <h2>Runway</h2>
+        <p class="mut small">
+          Each bar is how long that item lasts from today. The tick marks the last day to order
+          (delivery time included).
+        </p>
+        <div id="rw" class="rw"></div>
+      </section>
+      <div class="two">
+        <section>
+          <h2>Planned orders</h2>
+          <div id="bk"></div>
+        </section>
+        <section>
+          <h2>Autopilot</h2>
+          <p class="mut small">
+            What an agent could order on its own under your rules. Everything else waits for you.
+            Nothing is bought by this app.
+          </p>
+          <div class="rules">
+            <label>Min confidence<input id="rc" type="number" step="0.05" value="0.75" /></label
+            ><label>Max price rise<input id="rp" type="number" step="0.01" value="0.08" /></label
+            ><label>Max per item €<input id="rm" type="number" value="60" /></label
+            ><label>Always ask for<input id="rn" value="Health" /></label>
+          </div>
+          <div id="ap"></div>
+          <h2 style="margin-top: 26px">Spend ahead</h2>
+          <svg id="sp" viewBox="0 0 520 170"></svg>
+        </section>
+      </div>
+    </main>
+    <section class="land" id="land">
+      <p class="eyebrow">Proactive commerce</p>
+      <h1>Never run out<br />of the boring stuff.</h1>
+      <p>
+        Drop in your order history from Amazon, your supermarket or any shop's CSV. Nextbuy learns
+        each item's rhythm, predicts the day it runs out, groups orders to hit free shipping, and
+        says what an agent could safely reorder for you.
+      </p>
+    </section>
+    <script>
+      const $ = (s) => document.querySelector(s);
+      let last = null;
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+        );
+      const rules = () => ({
+        min_confidence: +$("#rc").value,
+        max_price_rise: +$("#rp").value,
+        max_per_item: +$("#rm").value,
+        never: $("#rn")
+          .value.split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
+      });
+      async function go(body) {
+        last = body;
+        const r = await fetch("/api/analyze", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ ...body, rules: rules() }),
+        });
+        const j = await r.json();
+        if (!r.ok) {
+          alert(j.detail);
+          return;
+        }
+        draw(j);
+      }
+      $("#demo").onclick = () => go({ demo: true });
+      $("#f").onchange = (e) => e.target.files[0]?.text().then((t) => go({ csv: t }));
+      document
+        .querySelectorAll(".rules input")
+        .forEach((i) => (i.onchange = () => last && go(last)));
+      const d = (s) =>
+        new Date(s + "T00:00:00").toLocaleDateString([], { day: "numeric", month: "short" });
+      function draw(R) {
+        $("#land").hidden = true;
+        $("#out").hidden = false;
+        const I = R.items,
+          now = I.filter((i) => i.status === "order now" || i.status === "overdue");
+        $("#today").textContent = "Today · " + d(R.today);
+        $("#head").textContent = now.length
+          ? `${now.length} item${now.length > 1 ? "s" : ""} to order now`
+          : "Nothing to order today";
+        $("#sub").textContent =
+          `${I.length} items learned from ${R.orders} orders${R.skipped ? ` · ${R.skipped} bought too rarely to predict` : ""}`;
+        const b0 = R.baskets[0];
+        $("#next").innerHTML = b0
+          ? `<span class="k">Next order</span><b>${d(b0.date)}</b><span>${b0.items.length} items · €${b0.total.toFixed(2)}</span><em class="${b0.free_shipping ? "ok" : ""}">${b0.free_shipping ? "free shipping" : "below free shipping"}</em>`
+          : "";
+        const H = 90;
+        $("#rw").innerHTML =
+          I.map((i) => {
+            const w = Math.max(0, Math.min(1, i.days_left / H)),
+              ob = Math.max(
+                0,
+                Math.min(
+                  1,
+                  (i.days_left - (Date.parse(i.runout) - Date.parse(i.order_by)) / 864e5) / H,
+                ),
+              );
+            return `<div class="r ${i.status.replace(" ", "-")}"><div class="n"><b>${esc(i.name)}</b><span>every ${Math.round(i.every_days)} days · ${Math.round(i.confidence * 100)}% sure</span></div>
       <div class="bar"><i style="width:${(w * 100).toFixed(1)}%"></i><u style="left:${(ob * 100).toFixed(1)}%"></u></div>
-      <div class="v"><b>${i.days_left < 0 ? "ran out" : Math.round(i.days_left) + " d"}</b><span>${i.status === "overdue" ? "since " + d(i.runout) : "out " + d(i.runout)}</span></div></div>`; }).join("") +
-    `<div class="scale"><span>today</span><span>30 d</span><span>60 d</span><span>90 d</span></div>`;
-  $("#bk").innerHTML = R.baskets.map(b => `<article class="bk"><header><b>${d(b.date)}</b><span>€${b.total.toFixed(2)}</span><em class="${b.free_shipping ? "ok" : ""}">${b.free_shipping ? "free shipping" : "add €" + (35 - b.total).toFixed(2) + " for free shipping"}</em></header>
-    <ul>${b.items.map(i => `<li><span>${esc(i.name)}</span><span class="mut">€${(i.last_price || 0).toFixed(2)}${i.price_now_vs_median > 0.05 ? ` <em class="up">+${Math.round(i.price_now_vs_median * 100)}% vs usual</em>` : ""}${i.best_store && i.best_store !== i.last_store ? ` · cheapest at ${esc(i.best_store)}` : ""}</span></li>`).join("")}</ul></article>`).join("");
-  $("#ap").innerHTML = R.autopilot.length ? R.autopilot.map(a => `<div class="a ${a.auto ? "auto" : "hold"}"><b>${a.auto ? "Auto-order" : "Ask me"}</b><span>${esc(a.item)} · €${a.cost.toFixed(2)}</span><small>${esc(a.why.join("; "))}</small></div>`).join("") : `<p class="mut">Nothing due right now.</p>`;
-  const S = R.spend, mx = Math.max(1, ...S.map(s => s.total)), bw = 480 / Math.max(1, S.length);
-  $("#sp").innerHTML = S.map((s, k) => { const h = s.total / mx * 120; return `<rect x="${20 + k * bw + 8}" y="${140 - h}" width="${bw - 16}" height="${h}" class="sb"/><text x="${20 + k * bw + bw / 2}" y="${132 - h}" text-anchor="middle" class="sv">€${Math.round(s.total)}</text><text x="${20 + k * bw + bw / 2}" y="160" text-anchor="middle" class="sl">${new Date(s.month + "-01").toLocaleDateString([], { month: "short" })}</text>`; }).join("");
-}
-</script>
-</body></html>
+      <div class="v"><b>${i.days_left < 0 ? "ran out" : Math.round(i.days_left) + " d"}</b><span>${i.status === "overdue" ? "since " + d(i.runout) : "out " + d(i.runout)}</span></div></div>`;
+          }).join("") +
+          `<div class="scale"><span>today</span><span>30 d</span><span>60 d</span><span>90 d</span></div>`;
+        $("#bk").innerHTML = R.baskets
+          .map(
+            (
+              b,
+            ) => `<article class="bk"><header><b>${d(b.date)}</b><span>€${b.total.toFixed(2)}</span><em class="${b.free_shipping ? "ok" : ""}">${b.free_shipping ? "free shipping" : "add €" + (35 - b.total).toFixed(2) + " for free shipping"}</em></header>
+    <ul>${b.items.map((i) => `<li><span>${esc(i.name)}</span><span class="mut">€${(i.last_price || 0).toFixed(2)}${i.price_now_vs_median > 0.05 ? ` <em class="up">+${Math.round(i.price_now_vs_median * 100)}% vs usual</em>` : ""}${i.best_store && i.best_store !== i.last_store ? ` · cheapest at ${esc(i.best_store)}` : ""}</span></li>`).join("")}</ul></article>`,
+          )
+          .join("");
+        $("#ap").innerHTML = R.autopilot.length
+          ? R.autopilot
+              .map(
+                (a) =>
+                  `<div class="a ${a.auto ? "auto" : "hold"}"><b>${a.auto ? "Auto-order" : "Ask me"}</b><span>${esc(a.item)} · €${a.cost.toFixed(2)}</span><small>${esc(a.why.join("; "))}</small></div>`,
+              )
+              .join("")
+          : `<p class="mut">Nothing due right now.</p>`;
+        const S = R.spend,
+          mx = Math.max(1, ...S.map((s) => s.total)),
+          bw = 480 / Math.max(1, S.length);
+        $("#sp").innerHTML = S.map((s, k) => {
+          const h = (s.total / mx) * 120;
+          return `<rect x="${20 + k * bw + 8}" y="${140 - h}" width="${bw - 16}" height="${h}" class="sb"/><text x="${20 + k * bw + bw / 2}" y="${132 - h}" text-anchor="middle" class="sv">€${Math.round(s.total)}</text><text x="${20 + k * bw + bw / 2}" y="160" text-anchor="middle" class="sl">${new Date(s.month + "-01").toLocaleDateString([], { month: "short" })}</text>`;
+        }).join("");
+      }
+    </script>
+  </body>
+</html>
