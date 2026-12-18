@@ -1,0 +1,210 @@
+date,item,category,quantity,unit_price,store
+2025-06-01,Water filter cartridges 3,Household,1,26.62,Skroutz
+2025-06-03,Shampoo 500ml,Personal care,1,7.04,Sklavenitis
+2025-06-11,Coffee beans 1kg,Groceries,1,20.95,Skroutz
+2025-06-17,Protein powder 1kg,Health,1,31.32,AB
+2025-06-17,Toilet paper 12 rolls,Household,1,8.76,Amazon
+2025-06-21,Laundry detergent 3L,Household,1,13.99,AB
+2025-06-25,Olive oil 1L,Groceries,2,10.11,Sklavenitis
+2025-06-26,Contact lenses 30 pack,Health,1,30.63,e-shop.gr
+2025-06-26,Dog food 12kg,Pets,1,54.1,Amazon
+2025-07-01,Coffee beans 1kg,Groceries,1,19.24,AB
+2025-07-02,Vitamin D 90 caps,Health,1,12.81,Skroutz
+2025-07-05,Toilet paper 12 rolls,Household,1,7.9,e-shop.gr
+2025-07-07,Dishwasher tablets 60,Household,1,13.98,Skroutz
+2025-07-12,Shampoo 500ml,Personal care,1,6.5,AB
+2025-07-14,Protein powder 1kg,Health,1,30.85,AB
+2025-07-19,Toilet paper 12 rolls,Household,1,7.29,Skroutz
+2025-07-21,Coffee beans 1kg,Groceries,1,19.43,e-shop.gr
+2025-07-24,Water filter cartridges 3,Household,1,23.8,Skroutz
+2025-07-25,Dog food 12kg,Pets,1,57.21,Sklavenitis
+2025-07-25,Olive oil 1L,Groceries,2,8.71,Amazon
+2025-07-26,Contact lenses 30 pack,Health,1,34.87,Skroutz
+2025-08-06,Toilet paper 12 rolls,Household,1,7.22,Amazon
+2025-08-07,Laundry detergent 3L,Household,1,13.75,e-shop.gr
+2025-08-09,Protein powder 1kg,Health,1,28.68,Amazon
+2025-08-11,Coffee beans 1kg,Groceries,1,18.75,Sklavenitis
+2025-08-11,Printer ink XL,Office,1,37.36,Amazon
+2025-08-16,Dishwasher tablets 60,Household,1,12.03,Skroutz
+2025-08-18,Shampoo 500ml,Personal care,1,7.05,Sklavenitis
+2025-08-24,Contact lenses 30 pack,Health,1,28.88,e-shop.gr
+2025-08-25,Olive oil 1L,Groceries,2,9.13,e-shop.gr
+2025-08-26,Toilet paper 12 rolls,Household,1,7.3,e-shop.gr
+2025-08-27,Dog food 12kg,Pets,1,55.62,Skroutz
+2025-09-02,Coffee beans 1kg,Groceries,1,17.39,Skroutz
+2025-09-02,Protein powder 1kg,Health,1,28.64,AB
+2025-09-10,Laundry detergent 3L,Household,1,14.97,e-shop.gr
+2025-09-11,Toilet paper 12 rolls,Household,1,7.2,Amazon
+2025-09-14,Olive oil 1L,Groceries,2,10.07,e-shop.gr
+2025-09-21,Contact lenses 30 pack,Health,1,33.18,Amazon
+2025-09-24,Toilet paper 12 rolls,Household,1,8.76,e-shop.gr
+2025-09-24,Vitamin D 90 caps,Health,1,11.29,Skroutz
+2025-09-25,Dishwasher tablets 60,Household,1,13.84,AB
+2025-09-25,Shampoo 500ml,Personal care,1,6.52,Amazon
+2025-09-26,Coffee beans 1kg,Groceries,1,20.95,e-shop.gr
+2025-09-26,Water filter cartridges 3,Household,1,23.27,AB
+2025-09-28,Dog food 12kg,Pets,1,58.18,Sklavenitis
+2025-09-30,Protein powder 1kg,Health,1,28.52,AB
+2025-10-08,Olive oil 1L,Groceries,2,8.58,Sklavenitis
+2025-10-09,Toilet paper 12 rolls,Household,1,7.15,Sklavenitis
+2025-10-14,Printer ink XL,Office,1,41.31,Amazon
+2025-10-18,Coffee beans 1kg,Groceries,1,20.95,e-shop.gr
+2025-10-22,Contact lenses 30 pack,Health,1,32.51,Sklavenitis
+2025-10-23,Protein powder 1kg,Health,1,28.34,Sklavenitis
+2025-10-24,Toilet paper 12 rolls,Household,1,7.55,AB
+2025-10-26,Dog food 12kg,Pets,1,54.24,AB
+2025-10-26,Laundry detergent 3L,Household,1,15.77,e-shop.gr
+2025-10-30,Dishwasher tablets 60,Household,1,11.71,Amazon
+2025-10-31,Shampoo 500ml,Personal care,1,7.16,Skroutz
+2025-11-01,Olive oil 1L,Groceries,2,9.51,e-shop.gr
+2025-11-07,Coffee beans 1kg,Groceries,1,17.93,e-shop.gr
+2025-11-08,Toilet paper 12 rolls,Household,1,8.16,Skroutz
+2025-11-19,Protein powder 1kg,Health,1,30.03,e-shop.gr
+2025-11-23,Contact lenses 30 pack,Health,1,30.64,Sklavenitis
+2025-11-24,Dog food 12kg,Pets,1,50.45,e-shop.gr
+2025-11-27,Coffee beans 1kg,Groceries,1,20.58,AB
+2025-11-29,Toilet paper 12 rolls,Household,1,8.84,Skroutz
+2025-12-03,Shampoo 500ml,Personal care,1,6.82,Skroutz
+2025-12-03,Water filter cartridges 3,Household,1,26.03,Amazon
+2025-12-04,Dishwasher tablets 60,Household,1,12.04,Sklavenitis
+2025-12-05,Olive oil 1L,Groceries,2,8.52,Amazon
+2025-12-11,Laundry detergent 3L,Household,1,16.75,Sklavenitis
+2025-12-13,Protein powder 1kg,Health,1,31.23,Sklavenitis
+2025-12-14,Coffee beans 1kg,Groceries,1,19.38,e-shop.gr
+2025-12-17,Printer ink XL,Office,1,41.02,Amazon
+2025-12-20,Toilet paper 12 rolls,Household,1,7.94,AB
+2025-12-20,Vitamin D 90 caps,Health,1,12.59,Skroutz
+2025-12-21,Contact lenses 30 pack,Health,1,30.22,AB
+2025-12-24,Olive oil 1L,Groceries,2,9.51,e-shop.gr
+2025-12-27,Dog food 12kg,Pets,1,60.13,Amazon
+2026-01-05,Coffee beans 1kg,Groceries,1,20.4,Sklavenitis
+2026-01-05,Protein powder 1kg,Health,1,28.65,Amazon
+2026-01-07,Toilet paper 12 rolls,Household,1,7.71,AB
+2026-01-11,Dishwasher tablets 60,Household,1,12.34,Skroutz
+2026-01-16,Shampoo 500ml,Personal care,1,7.27,e-shop.gr
+2026-01-19,Contact lenses 30 pack,Health,1,30.25,Skroutz
+2026-01-21,Olive oil 1L,Groceries,2,8.87,AB
+2026-01-23,Laundry detergent 3L,Household,1,16.93,Amazon
+2026-01-24,Toilet paper 12 rolls,Household,1,7.94,Sklavenitis
+2026-01-28,Protein powder 1kg,Health,1,27.86,e-shop.gr
+2026-01-29,Coffee beans 1kg,Groceries,1,17.79,Amazon
+2026-01-29,Dog food 12kg,Pets,1,54.86,Sklavenitis
+2026-02-01,Water filter cartridges 3,Household,1,26.56,Sklavenitis
+2026-02-07,Toilet paper 12 rolls,Household,1,8.76,AB
+2026-02-10,Olive oil 1L,Groceries,2,9.45,Sklavenitis
+2026-02-17,Contact lenses 30 pack,Health,1,32.32,Sklavenitis
+2026-02-21,Coffee beans 1kg,Groceries,1,19.29,Amazon
+2026-02-21,Dishwasher tablets 60,Household,1,12.76,Sklavenitis
+2026-02-21,Protein powder 1kg,Health,1,28.91,Sklavenitis
+2026-02-23,Dog food 12kg,Pets,1,58.41,Sklavenitis
+2026-02-23,Toilet paper 12 rolls,Household,1,7.36,e-shop.gr
+2026-02-27,Shampoo 500ml,Personal care,1,7.52,Amazon
+2026-03-01,Printer ink XL,Office,1,41.73,e-shop.gr
+2026-03-09,Olive oil 1L,Groceries,2,9.91,AB
+2026-03-10,Coffee beans 1kg,Groceries,1,19.07,e-shop.gr
+2026-03-12,Laundry detergent 3L,Household,1,16.71,Sklavenitis
+2026-03-16,Toilet paper 12 rolls,Household,1,7.63,Amazon
+2026-03-17,Protein powder 1kg,Health,1,27.47,e-shop.gr
+2026-03-18,Contact lenses 30 pack,Health,1,35.8,Amazon
+2026-03-29,Coffee beans 1kg,Groceries,1,18.79,AB
+2026-03-30,Toilet paper 12 rolls,Household,1,8.32,AB
+2026-03-30,Vitamin D 90 caps,Health,1,11.74,Amazon
+2026-03-30,Water filter cartridges 3,Household,1,23.13,AB
+2026-03-31,Dog food 12kg,Pets,1,48.93,Sklavenitis
+2026-04-02,Dishwasher tablets 60,Household,1,13.5,e-shop.gr
+2026-04-09,Toilet paper 12 rolls,Household,1,7.73,Sklavenitis
+2026-04-11,Protein powder 1kg,Health,1,32.78,e-shop.gr
+2026-04-12,Coffee beans 1kg,Groceries,1,18.51,Sklavenitis
+2026-04-13,Olive oil 1L,Groceries,2,8.88,Skroutz
+2026-04-18,Contact lenses 30 pack,Health,1,28.91,e-shop.gr
+2026-04-22,Shampoo 500ml,Personal care,1,6.55,Amazon
+2026-04-25,Toilet paper 12 rolls,Household,1,8.04,e-shop.gr
+2026-04-27,Laundry detergent 3L,Household,1,14.58,Sklavenitis
+2026-05-02,Dog food 12kg,Pets,1,55.57,AB
+2026-05-03,Printer ink XL,Office,1,37.5,Skroutz
+2026-05-03,Protein powder 1kg,Health,1,29.47,AB
+2026-05-04,Coffee beans 1kg,Groceries,1,20.31,Sklavenitis
+2026-05-04,Olive oil 1L,Groceries,2,8.74,Amazon
+2026-05-09,Dishwasher tablets 60,Household,1,12.24,Skroutz
+2026-05-10,Toilet paper 12 rolls,Household,1,8.52,Sklavenitis
+2026-05-17,Contact lenses 30 pack,Health,1,32.14,Skroutz
+2026-05-18,Water filter cartridges 3,Household,1,21.94,Skroutz
+2026-05-26,Olive oil 1L,Groceries,2,9.85,Skroutz
+2026-05-26,Protein powder 1kg,Health,1,28.78,e-shop.gr
+2026-05-27,Coffee beans 1kg,Groceries,1,19.07,AB
+2026-05-28,Toilet paper 12 rolls,Household,1,8.51,Skroutz
+2026-06-04,Shampoo 500ml,Personal care,1,6.79,AB
+2026-06-06,Dog food 12kg,Pets,1,55.07,Sklavenitis
+2026-06-13,Toilet paper 12 rolls,Household,1,8.01,AB
+2026-06-14,Laundry detergent 3L,Household,1,15.94,AB
+2026-06-14,Protein powder 1kg,Health,1,31.14,Amazon
+2026-06-15,Contact lenses 30 pack,Health,1,29.55,Skroutz
+2026-06-18,Coffee beans 1kg,Groceries,1,20.04,AB
+2026-06-18,Vitamin D 90 caps,Health,1,10.48,Skroutz
+2026-06-20,Dishwasher tablets 60,Household,1,13.88,Sklavenitis
+2026-06-23,Olive oil 1L,Groceries,2,8.61,AB
+2026-06-23,Shampoo 500ml,Personal care,1,6.7,Sklavenitis
+2026-06-27,Toilet paper 12 rolls,Household,1,8.38,Amazon
+2026-07-08,Coffee beans 1kg,Groceries,1,19.14,Sklavenitis
+2026-07-10,Protein powder 1kg,Health,1,30.28,Skroutz
+2026-07-14,Contact lenses 30 pack,Health,1,35.06,e-shop.gr
+2026-07-14,Toilet paper 12 rolls,Household,1,7.45,e-shop.gr
+2026-07-15,Dog food 12kg,Pets,1,59.26,e-shop.gr
+2026-07-16,Printer ink XL,Office,1,39.3,Sklavenitis
+2026-07-17,Laundry detergent 3L,Household,1,15.04,e-shop.gr
+2026-07-21,Olive oil 1L,Groceries,2,8.78,AB
+2026-07-23,Water filter cartridges 3,Household,1,23.5,Skroutz
+2026-07-27,Toilet paper 12 rolls,Household,1,8.77,Skroutz
+2026-07-28,Coffee beans 1kg,Groceries,1,20.16,Sklavenitis
+2026-07-28,Protein powder 1kg,Health,1,31.74,e-shop.gr
+2026-07-29,Dishwasher tablets 60,Household,1,13.06,Amazon
+2026-07-31,Shampoo 500ml,Personal care,1,7.24,AB
+2026-08-05,Olive oil 1L,Groceries,2,8.76,Sklavenitis
+2026-08-11,Contact lenses 30 pack,Health,1,30.97,Sklavenitis
+2026-08-14,Toilet paper 12 rolls,Household,1,7.72,AB
+2026-08-19,Dog food 12kg,Pets,1,58.28,e-shop.gr
+2026-08-20,Coffee beans 1kg,Groceries,1,21.01,Amazon
+2026-08-24,Protein powder 1kg,Health,1,30.23,Amazon
+2026-08-26,Toilet paper 12 rolls,Household,1,7.25,Amazon
+2026-09-03,Olive oil 1L,Groceries,2,10.43,Skroutz
+2026-09-04,Vitamin D 90 caps,Health,1,11.98,AB
+2026-09-05,Laundry detergent 3L,Household,1,16.02,Amazon
+2026-09-06,Dishwasher tablets 60,Household,1,12.58,e-shop.gr
+2026-09-06,Shampoo 500ml,Personal care,1,7.55,Sklavenitis
+2026-09-08,Coffee beans 1kg,Groceries,1,20.19,e-shop.gr
+2026-09-10,Contact lenses 30 pack,Health,1,34.66,Sklavenitis
+2026-09-12,Toilet paper 12 rolls,Household,1,7.47,e-shop.gr
+2026-09-13,Dog food 12kg,Pets,1,54.56,e-shop.gr
+2026-09-20,Protein powder 1kg,Health,1,32.35,e-shop.gr
+2026-09-20,Water filter cartridges 3,Household,1,25.59,Amazon
+2026-09-28,Olive oil 1L,Groceries,2,10.29,Sklavenitis
+2026-09-30,Coffee beans 1kg,Groceries,1,18.42,AB
+2026-09-30,Toilet paper 12 rolls,Household,1,8.82,e-shop.gr
+2026-10-02,Printer ink XL,Office,1,38.98,Skroutz
+2026-10-04,Shampoo 500ml,Personal care,1,6.54,Amazon
+2026-10-09,Contact lenses 30 pack,Health,1,31.65,AB
+2026-10-15,Coffee beans 1kg,Groceries,1,19.48,e-shop.gr
+2026-10-15,Dishwasher tablets 60,Household,1,11.65,e-shop.gr
+2026-10-15,Laundry detergent 3L,Household,1,14.61,Sklavenitis
+2026-10-15,Protein powder 1kg,Health,1,33.2,Sklavenitis
+2026-10-18,Toilet paper 12 rolls,Household,1,8.24,Amazon
+2026-10-20,Dog food 12kg,Pets,1,50.4,e-shop.gr
+2026-11-01,Protein powder 1kg,Health,1,27.47,Amazon
+2026-11-01,Toilet paper 12 rolls,Household,1,8.56,Amazon
+2026-11-02,Olive oil 1L,Groceries,2,8.79,Skroutz
+2026-11-03,Shampoo 500ml,Personal care,1,7.17,Sklavenitis
+2026-11-05,Coffee beans 1kg,Groceries,1,17.4,AB
+2026-11-09,Contact lenses 30 pack,Health,1,28.9,AB
+2026-11-18,Water filter cartridges 3,Household,1,25.1,Sklavenitis
+2026-11-22,Toilet paper 12 rolls,Household,1,8.41,Skroutz
+2026-11-24,Coffee beans 1kg,Groceries,1,18.98,Amazon
+2026-11-24,Dishwasher tablets 60,Household,1,12.27,e-shop.gr
+2026-11-24,Shampoo 500ml,Personal care,1,6.71,Sklavenitis
+2026-11-25,Laundry detergent 3L,Household,1,16.82,Amazon
+2026-11-26,Dog food 12kg,Pets,1,50.78,Amazon
+2026-11-27,Olive oil 1L,Groceries,2,10.52,Skroutz
+2026-11-27,Protein powder 1kg,Health,1,27.6,Skroutz
+2026-12-04,Vitamin D 90 caps,Health,1,11.58,e-shop.gr
+2026-12-06,Printer ink XL,Office,1,41.22,AB
+2026-12-06,Toilet paper 12 rolls,Household,1,8.66,Skroutz
+2026-12-08,Contact lenses 30 pack,Health,1,31.83,Amazon
